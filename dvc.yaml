@@ -1,24 +1,60 @@
 stages:
+
+  ingest:
+    cmd: python src/ingest.py
+    deps:
+      - src/ingest.py
+      - data/raw.csv
+    outs:
+      - data/raw/ingested.csv
+
+  validate:
+    cmd: python src/validate.py
+    deps:
+      - src/validate.py
+      - data/raw/ingested.csv
+    outs:
+      - data/validated.csv
+
   preprocess:
     cmd: python src/preprocess.py
     deps:
-    - data/raw.csv
-    - src/preprocess.py
+      - src/preprocess.py
+      - data/validated.csv
+      - params.yaml
     outs:
-    - data/processed
+      - data/processed
+
+  features:
+    cmd: python src/features.py
+    deps:
+      - src/features.py
+      - data/processed
+    outs:
+      - data/features
+
   train:
     cmd: python src/train.py
     deps:
-    - data/processed/train.csv
-    - src/train.py
+      - src/train.py
+      - data/features
+      - params.yaml
     outs:
-    - models/model.pkl
+      - models/model.pkl
+
   evaluate:
-    cmd: 'python src/evaluate.py'
+    cmd: python src/evaluate.py
     deps:
-    - data/processed/test.csv
-    - models/model.pkl
-    - src/evaluate.py
+      - src/evaluate.py
+      - models/model.pkl
+      - data/features
     metrics:
-    - metrics.json:
-        cache: false
+      - metrics.json
+
+  package:
+    cmd: python src/package.py
+    deps:
+      - src/package.py
+      - models/model.pkl
+    outs:
+      - artifacts/final_model.pkl
