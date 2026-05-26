@@ -223,3 +223,6 @@ models/
 data/processed/
 metrics.json
 .dvc/cache
+
+data/raw.csv
+data/validated.csv 

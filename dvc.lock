@@ -56,13 +56,13 @@ stages:
       size: 12630457
     - path: src/evaluate.py
       hash: md5
-      md5: 40bdabe1db58dc6c86f822e4110aea2a
-      size: 543
+      md5: b13ae108b48bce0b7288373e04ed3e46
+      size: 822
     outs:
     - path: metrics.json
       hash: md5
-      md5: 11a083f289b00e25d51757f964d6f92a
-      size: 864
+      md5: 1d58f6fb8d4f52d2501a33c0ba6c19bd
+      size: 209
   ingest:
     cmd: python src/ingest.py
     deps:

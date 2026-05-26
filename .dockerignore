@@ -1,0 +1,42 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.env/
+
+# Git
+.git/
+.gitignore
+
+# DVC local cache / state (IMPORTANT)
+.dvc/cache/
+.dvc/tmp/
+
+# Data (don’t bake datasets into image)
+data/
+artifacts/
+models/
+
+# Logs / outputs
+*.log
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+docker-compose.yml
+
+# Misc
+*.pkl
+*.zip
+*.tar
